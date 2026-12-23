@@ -1,0 +1,82 @@
+CODE:
+File permissions
+cat file1.txt
+ls -l file1.txt
+chmod 644 file1.txt
+chmod u+x file1.txt
+chmod g+w file1.txt
+chmod o-r file1.txt
+chmod 777 file1.txt
+chmod 755 file1.txt
+chmod 644 file1.txt
+chmod 600 file1.txt
+chmod 200 file1.txt
+chmod u+r file1.txt
+chmod 444 file1.txt
+echo "New Line" >> file1.txt
+chmod u+w file1.txt
+echo -e '#!/bin/bash\necho "Welcome to OS Lab"' > hello.sh
+chmod u+x hello.sh
+./hello.sh
+Ownership
+whoami
+id
+sudo chown root:root file1.txt
+sudo chown "$USER:$(id -gn)" file1.txt
+umask
+original_umask=$(umask)
+umask 022
+touch sample1.txt
+mkdir Folder1
+ls -ld sample1.txt Folder1
+umask 077
+touch sample2.txt
+mkdir Folder2
+ls -ld sample2.txt Folder2
+umask "$original_umask"
+Process management
+ps
+ps -e
+ps -ef
+ps aux
+top
+sleep 300 &
+echo $!
+kill 8678
+sleep 300   # press Ctrl+Z
+jobs
+bg %1
+fg %1
+Shell scripting
+mkdir -p Source
+touch Source/file1.txt Source/file2.txt Source/file3.txt Source/file4.csv
+cat > file_management.sh   # script body below
+chmod +x file_management.sh
+./file_management.sh
+ls Backup
+file_management.sh
+#!/bin/bash
+ 
+source="Source"
+backup="Backup"
+count=0
+ 
+if [ ! -d "$backup" ]
+then
+    mkdir "$backup"
+    echo "Backup directory created"
+fi
+ 
+for file in "$source"/*.txt
+do
+    if [ -f "$file" ]
+    then
+        if cp "$file" "$backup/"
+        then
+            echo "Copied: $file"
+            count=$((count+1))
+        fi
+    fi
+done
+ 
+echo "Total files copied: $count"
